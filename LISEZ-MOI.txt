@@ -1,0 +1,7 @@
+ROYALMORPH — SITE V1
+
+AVANT PUBLICATION : confirmer le nom légal et une adresse email publique d’assistance, compléter mentions légales, vérifier la politique et les SDK de l’application, retirer la mention projet après validation. Aucun lien public n’est créé par ce ZIP.
+
+GitHub Pages : créer un dépôt public royalmorph, ajouter index.html, style.css, confidentialite.html, assistance.html, mentions.html et le dossier assets à la racine. Dans Settings > Pages, choisir Deploy from a branch, main / root, Save. Vérifier les URL générées et tester les pages sans connexion.
+
+URL Apple : utiliser l’URL réelle affichée par GitHub Pages, suivie de confidentialite.html ou assistance.html. Le site doit être accessible publiquement. Ajouter aussi le lien de confidentialité dans l’application avant soumission.
