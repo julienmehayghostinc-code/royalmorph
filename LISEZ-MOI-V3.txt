@@ -1,0 +1,2 @@
+RoyalMorph V3.3 Mobile First
+Importer tous les fichiers à la racine du dépôt GitHub existant. Conserver confidentialite.html, assistance.html et mentions.html déjà en ligne. Les deux vidéos et le moteur génétique V3.2 sont inchangés.

@@ -1,0 +1,1 @@
+document.querySelectorAll('a.zoom').forEach(a=>a.addEventListener('click',e=>{const d=document.getElementById('zoom');if(!d.showModal)return;e.preventDefault();d.querySelector('img').src=a.href;d.querySelector('img').alt=a.querySelector('img').alt;d.showModal()}));
