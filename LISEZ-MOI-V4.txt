@@ -1,10 +1,6 @@
-ROYALMORPH V4.2 — BANNIÈRE RESPONSIVE
-Nouvelle bannière WebP sur les 21 pages. Largeur maximale 1000 px sur ordinateur, pleine largeur sur smartphone, proportions originales conservées. Importer les fichiers de la mise à jour à la racine du dépôt, en conservant le dossier assets.
-Les vidéos, le moteur génétique et les textes légaux restent inchangés par rapport à la V4.1.
-ROYALMORPH V4.1 — PREMIUM APP EXPERIENCE
-Décompresser l’archive et importer son contenu à la racine du dépôt GitHub royalmorph. Pour une V4 déjà installée, utiliser uniquement le ZIP MAJ V4.1, qui ne contient pas les vidéos existantes.
-En-tête, menu et bannière communs aux 21 pages. Pages légales : contenu et URL conservés ; si la version en ligne a été modifiée depuis la V4, conserver son texte.
-Reels FR/EN : lecture automatique muette, en boucle, avec contrôles et bouton Activer le son. Safari peut différer la lecture jusqu’à la visibilité du lecteur ; le mode économie d’énergie et les préférences utilisateur peuvent bloquer l’autoplay. La lecture manuelle reste possible.
-Captures iPhone originales conservées. Le moteur Genetic Lab est inchangé.
-Le prix et la disponibilité App Store restent à vérifier. Le Reel EN contient une mention de disponibilité : ne la diffuser qu’après publication effective.
-Vérifications : liens locaux, syntaxe CSS et JavaScript, intégrité ZIP ; test graphique navigateur bloqué par l’environnement. Tester iPhone/Safari après publication.
+ROYALMORPH V4.3 — LAUNCH EDITION
+
+Pour une V4.2 déjà installée, décompresser le ZIP MAJ et importer les fichiers HTML et CSS à la racine du dépôt. Ne pas supprimer les autres fichiers. Commit changes.
+
+La disponibilité de RoyalMorph 2.0.0 est annoncée sur les pages FR/EN. Les boutons pointent vers la fiche App Store officielle (ID 6840403829). Prix France : 9,99 €, les tarifs internationaux peuvent varier.
+Les vidéos existantes, captures, bannière, scripts génétiques et pages légales sont conservés sans modification. Les textes éventuellement incrustés dans les vidéos ne sont pas modifiés.
