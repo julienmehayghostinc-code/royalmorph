@@ -1,0 +1,8 @@
+/* RoyalMorph V4.2 — responsive brand banner */
+.rm-brand-banner { width:100%; background:#100d09; padding:0; overflow:hidden; }
+.rm-brand-banner a { display:block; width:100%; max-width:1000px; margin:0 auto; }
+.rm-brand-banner img { display:block; width:100%; max-width:100%; height:auto; max-height:none; object-fit:contain; margin:0; aspect-ratio:1672 / 941; }
+@media (max-width: 620px) {
+  .rm-brand-banner a { max-width:none; }
+  .rm-brand-banner img { width:100%; height:auto; max-height:none; }
+}

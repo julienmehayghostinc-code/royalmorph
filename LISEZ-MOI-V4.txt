@@ -1,3 +1,6 @@
+ROYALMORPH V4.2 — BANNIÈRE RESPONSIVE
+Nouvelle bannière WebP sur les 21 pages. Largeur maximale 1000 px sur ordinateur, pleine largeur sur smartphone, proportions originales conservées. Importer les fichiers de la mise à jour à la racine du dépôt, en conservant le dossier assets.
+Les vidéos, le moteur génétique et les textes légaux restent inchangés par rapport à la V4.1.
 ROYALMORPH V4.1 — PREMIUM APP EXPERIENCE
 Décompresser l’archive et importer son contenu à la racine du dépôt GitHub royalmorph. Pour une V4 déjà installée, utiliser uniquement le ZIP MAJ V4.1, qui ne contient pas les vidéos existantes.
 En-tête, menu et bannière communs aux 21 pages. Pages légales : contenu et URL conservés ; si la version en ligne a été modifiée depuis la V4, conserver son texte.
