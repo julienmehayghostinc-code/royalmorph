@@ -1,0 +1,7 @@
+ROYALMORPH V4 — PREMIUM APP EXPERIENCE
+Décompresser le ZIP puis importer son contenu à la racine du dépôt GitHub royalMorph.
+Ne pas supprimer les pages légales déjà publiées. Si elles ont été mises à jour depuis la version locale fournie, conserver les versions en ligne.
+Les deux MP4 sont compressés et conservent leur durée et leur audio. Les captures iPhone originales sont redimensionnées en WebP, sans reconstitution de l'interface.
+Le bouton App Store pointe vers l'identifiant de l'application. La disponibilité et le prix restent à confirmer sur Apple. La vidéo EN contient une mention de disponibilité : ne diffuser cette mention qu'après publication effective.
+Le mode aperçu interactif permet de changer de capture, pas de manipuler les données de l'application.
+Tester l'accueil et le Genetic Lab sur Safari iPhone après déploiement.
