@@ -1,0 +1,115 @@
+ROYALMORPH V23.0 — WEB EDITION / INSTALLATION CORRIGÉE V23.0.3
+==============================
+Édition commerciale indépendante de Windows et iPhone.
+Interface d'origine V23, français / anglais, 1 python gratuit,
+licence PRO 19,90 € (achat unique, pythons illimités).
+
+1. ESSAYER AVANT DE PUBLIER
+---------------------------
+Décompressez l'intégralité du ZIP. Double-cliquez sur TESTER_WEB_LOCAL.bat.
+Python 3 est nécessaire uniquement pour ce test local (déjà utilisé pour V23).
+Le port de test est désormais 8766 pour éviter le cache de la version 8765.
+Les données de 8765 restent intactes mais ne sont pas automatiquement
+visibles sur 8766. Exportez-les puis importez-les si nécessaire.
+L’adresse finale publique reste inchangée.
+Ouvrez http://127.0.0.1:8766/ dans Chrome ou Edge récent si le navigateur
+ne s'ouvre pas automatiquement. Gardez la fenêtre du serveur ouverte.
+
+Attendez « Prêt hors connexion » dans le menu. Ajoutez un python fictif,
+actualisez et vérifiez sa présence. Essayez un second python : le logiciel
+doit proposer PRO. Les paiements sont désactivés dans ce test.
+À la première ouverture, une fenêtre de bienvenue propose « Installer RoyalMorph sur mon PC ».
+Cliquez sur ce bouton, puis confirmez l'installation dans le navigateur.
+Chrome récent peut proposer la commande native directe ; sinon l’événement
+d’installation classique est utilisé lorsqu’il est disponible. Si aucune
+confirmation ne peut être ouverte, le bouton indique les étapes du menu.
+« Continuer dans le navigateur » permet d'ignorer l'installation. Le bouton
+restera disponible en haut du tableau de bord et dans le menu latéral.
+Si la confirmation ne s'affiche pas, les instructions Chrome et Edge
+s'affichent dans la fenêtre de bienvenue. Une fois installé, fermez
+l'onglet initial et ouvrez RoyalMorph depuis son icône ou le menu Démarrer.
+Pour vérifier le cache, fermez la fenêtre du serveur, puis relancez
+l'application ou actualisez l'URL : après préparation réussie, elle doit
+s'ouvrir et retrouver ses données. Relancez le .bat pour remettre le serveur.
+Les exemples locaux ne seront pas transférés automatiquement au site publié.
+
+2. PRÉPARER LE PAIEMENT WEB AVANT PUBLICATION
+-------------------------------------------
+Le service Render actuel est conservé. Aucune nouvelle clé Stripe à créer.
+Dans le dépôt du serveur de licences (PAS le site vitrine), sauvegardez le
+service.py existant, puis remplacez uniquement service.py par celui de
+SERVEUR_LICENCES_A_METTRE_A_JOUR. Laissez les variables Render inchangées.
+Le code conserve les routes et contrôles desktop existants et ajoute
+l'autorisation CORS du site RoyalMorph ainsi que la clé PUBLIQUE de vérification.
+Attendez le redéploiement et vérifiez :
+https://royalmorph-licences-live.onrender.com/health
+  ready=true, mode=live
+https://royalmorph-licences-live.onrender.com/v1/web-config
+  ready=true, mode=live, price_cents=1990, currency=EUR, public_key présente.
+Si le déploiement échoue, restaurez le service.py précédent.
+Ne divulguez jamais les variables secrètes Render.
+
+3. METTRE LA VERSION WEB EN LIGNE
+---------------------------------
+Dans le dépôt du site existant :
+https://github.com/julienmehayghostinc-code/royalmorph/upload/main
+Téléversez le dossier « web » entier à la racine (sans renommer ses fichiers).
+Si la version précédente a déjà été ouverte, fermez toutes les fenêtres
+et relancez après la mise à jour du service worker.
+Ne téléversez ni le ZIP ni le dossier du serveur de licences sur le site.
+Ne remplacez pas index.html à la racine et conservez le téléchargement Windows.
+Après déploiement, la future adresse sera :
+https://royalmorph.com/web/
+Testez d'abord cette adresse au sein de votre navigateur. Quand elle fonctionne,
+ajoutez un lien vers /web/ sur la vitrine. Le dossier contient une page
+d'application noindex : la vitrine reste la page destinée au référencement.
+
+4. INSTALLATION ET USAGE CLIENT
+--------------------------------
+Le client ouvre royalmorph.com/web/ (adresse exacte : https://royalmorph.com/web/).
+Dès la première ouverture, il voit le gros bouton « Installer RoyalMorph sur mon PC ».
+Il clique dessus puis confirme dans Chrome/Edge. Si la fenêtre native n'apparaît
+pas, RoyalMorph fournit les étapes détaillées dans les menus des navigateurs.
+La fenêtre de bienvenue ne s'affiche plus en mode application installée.
+Après installation, fermer l'onglet initial et ouvrir l'application.
+Si l'application a déjà démarré dans une autre fenêtre, elle attendra
+la fermeture de l'onglet initial pour éviter un accès simultané aux données.
+Une fois le cache préparé, le logiciel s'ouvre dans sa propre fenêtre,
+avec son icône, sans EXE ni avertissement SmartScreen lié à l'installateur.
+La première ouverture et l'installation nécessitent Internet.
+Les fonctions locales sont prévues pour fonctionner hors ligne.
+Les achats, services externes, photos externes et échanges réseau nécessitent
+Internet. Après paiement, revenir dans RoyalMorph et sélectionner « Vérifier
+mon paiement ». Vérifier le parcours complet avec un paiement autorisé avant
+d'annoncer la disponibilité commerciale. Aucune transaction réelle n'a
+été réalisée lors de la préparation du kit.
+
+5. DONNÉES ET LICENCE
+---------------------
+Les données restent dans IndexedDB sur le navigateur/profil utilisé.
+Aucune synchronisation automatique entre PC, navigateurs, iPhone ou desktop.
+Faire régulièrement un export JSON dans Sauvegardes. Une sauvegarde de la
+V23 desktop peut être importée (limite 1 python sans PRO).
+Après activation PRO, cliquer sur le badge de licence dans le menu, puis
+« Sauvegarde et récupération de licence » pour conserver aussi le fichier
+de licence confidentiel (utile même pour un paiement en attente).
+Ne pas effacer les données du site/navigateur sans sauvegardes. La suppression
+du profil ou des données du site peut supprimer les données locales.
+Une licence web repose sur une vérification de signature en local ; comme
+toute PWA autonome, elle ne constitue pas un DRM inviolable hors ligne.
+Une ancienne licence desktop n'est pas automatiquement transférée à l'édition web.
+
+VALIDATION DE CE KIT
+---------------------
+Syntaxe des scripts et du service : vérifiée.
+Tests automatisés simulés : licence signée, récupération, reprise du
+paiement, rejet des codes invalides, CORS et contrôles de paiement du serveur,
+cache des ressources et exclusion des paiements.
+Manifest et icônes : vérifiés.
+Tests simulés de l'accueil : première visite, bouton d'installation,
+confirmation native simulée, instructions de secours, refus, mode application,
+bannière du tableau de bord et interface FR/EN : réussis.
+Test réel de l'interface, de l'installation et du mode hors ligne dans
+Chrome/Edge : à effectuer sur votre PC (navigateur local indisponible
+dans l'environnement de création).
+Transaction Stripe réelle et déploiement GitHub/Render : non effectués.
