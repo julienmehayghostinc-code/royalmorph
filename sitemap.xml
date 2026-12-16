@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://royalmorph.com/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://royalmorph.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://royalmorph.com/index-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://royalmorph.com/" />
+  </url>
+  <url>
+    <loc>https://royalmorph.com/index-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://royalmorph.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://royalmorph.com/index-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://royalmorph.com/" />
+  </url>
+  <url>
+    <loc>https://royalmorph.com/windows.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://royalmorph.com/windows.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://royalmorph.com/windows-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://royalmorph.com/windows.html" />
+  </url>
+  <url>
+    <loc>https://royalmorph.com/windows-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://royalmorph.com/windows.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://royalmorph.com/windows-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://royalmorph.com/windows.html" />
+  </url>
+  <url>
+    <loc>https://royalmorph.com/fonctionnalites.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://royalmorph.com/fonctionnalites.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://royalmorph.com/fonctionnalites-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://royalmorph.com/fonctionnalites.html" />
+  </url>
+  <url>
+    <loc>https://royalmorph.com/fonctionnalites-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://royalmorph.com/fonctionnalites.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://royalmorph.com/fonctionnalites-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://royalmorph.com/fonctionnalites.html" />
+  </url>
+  <url>
+    <loc>https://royalmorph.com/genetique.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://royalmorph.com/genetique.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://royalmorph.com/genetique-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://royalmorph.com/genetique.html" />
+  </url>
+  <url>
+    <loc>https://royalmorph.com/genetique-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://royalmorph.com/genetique.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://royalmorph.com/genetique-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://royalmorph.com/genetique.html" />
+  </url>
+  <url>
+    <loc>https://royalmorph.com/galerie.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://royalmorph.com/galerie.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://royalmorph.com/galerie-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://royalmorph.com/galerie.html" />
+  </url>
+  <url>
+    <loc>https://royalmorph.com/galerie-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://royalmorph.com/galerie.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://royalmorph.com/galerie-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://royalmorph.com/galerie.html" />
+  </url>
+  <url>
+    <loc>https://royalmorph.com/tutoriels.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://royalmorph.com/tutoriels.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://royalmorph.com/tutoriels-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://royalmorph.com/tutoriels.html" />
+  </url>
+  <url>
+    <loc>https://royalmorph.com/tutoriels-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://royalmorph.com/tutoriels.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://royalmorph.com/tutoriels-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://royalmorph.com/tutoriels.html" />
+  </url>
+  <url>
+    <loc>https://royalmorph.com/faq.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://royalmorph.com/faq.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://royalmorph.com/faq-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://royalmorph.com/faq.html" />
+  </url>
+  <url>
+    <loc>https://royalmorph.com/faq-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://royalmorph.com/faq.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://royalmorph.com/faq-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://royalmorph.com/faq.html" />
+  </url>
+  <url>
+    <loc>https://royalmorph.com/actualites.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://royalmorph.com/actualites.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://royalmorph.com/actualites-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://royalmorph.com/actualites.html" />
+  </url>
+  <url>
+    <loc>https://royalmorph.com/actualites-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://royalmorph.com/actualites.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://royalmorph.com/actualites-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://royalmorph.com/actualites.html" />
+  </url>
+  <url>
+    <loc>https://royalmorph.com/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://royalmorph.com/contact.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://royalmorph.com/contact-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://royalmorph.com/contact.html" />
+  </url>
+  <url>
+    <loc>https://royalmorph.com/contact-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://royalmorph.com/contact.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://royalmorph.com/contact-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://royalmorph.com/contact.html" />
+  </url>
+</urlset>
