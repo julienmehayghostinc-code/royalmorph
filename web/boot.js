@@ -164,11 +164,77 @@
    if(navigator.onLine)reg.update().catch(()=>{});
   }catch(e){offlineError=true;refresh();console.warn(e);}
  }
+ /* Stock forecast v23.0.4: forecasts are separate from the actual food ledger. */
+ function stockAutonomyForecast(data,now){
+  const dayMs=86400000;
+  const day=v=>{if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v))return NaN;let t=Date.parse(v+'T00:00:00Z');return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===v?t/dayMs:NaN;};
+  const cutoff=day(now),norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+  const number=v=>v!==null&&v!==undefined&&String(v).trim()!==''&&Number.isFinite(+v)?+v:null;
+  const positive=v=>{const n=number(v);return n!==null&&n>0?n:null;};
+  const kind=v=>{const s=norm(v);if(/\b(souris|mouse|mice)\b/.test(s))return 'mouse';if(/\b(rats?|ratons?)\b/.test(s))return 'rat';if(/\b(poussins?|chicks?)\b/.test(s))return 'chick';return null;};
+  const stocks=data.stock||[],byId=new Map(stocks.map(s=>[s.id,s]));
+  const stockKind=s=>kind(s.species)||(!s.species?kind(s.name):null);
+  const compatible=(s,k,w,strict=false)=>{
+   const sk=stockKind(s),lo=positive(s.weightMin),hi=positive(s.weightMax);
+   if(k&&(sk&&sk!==k||strict&&!sk))return false;
+   if(w&&(lo!==null&&w<lo||hi!==null&&w>hi||strict&&lo===null&&hi===null))return false;
+   return true;
+  };
+  const rates=new Map(),sources=new Map();let scheduled=0,observed=0,unestimated=0;
+  const recent=(data.feed||[]).filter(f=>{let t=day(f.date),q=positive(f.stockQty);return Number.isFinite(t)&&t<=cutoff&&t>cutoff-60&&byId.has(f.stockId)&&Number.isInteger(q)&&q>0;});
+  for(const a of data.animals||[]){
+   // A selected lot in a recent meal takes precedence; do not assume two lots are both consumed.
+   const intervalRaw=positive(a.interval),interval=Number.isInteger(intervalRaw)?intervalRaw:null;
+   const prey=a.feedingPreferences||{},k=kind(prey.prey),w=positive(prey.preyWeight);
+   const history=recent.filter(f=>f.animal===a.id).sort((a,b)=>a.date.localeCompare(b.date));
+   const lastDate=history.length?history[history.length-1].date:null;
+   const lastLots=[...new Set(history.filter(f=>f.date===lastDate).map(f=>f.stockId))].map(id=>byId.get(id)).filter(s=>compatible(s,k,w));
+   let lot=lastLots.length===1?lastLots[0]:null;
+   if(!lot&&interval&&k){const candidates=stocks.filter(s=>compatible(s,k,w,true));if(candidates.length===1)lot=candidates[0];}
+   if(!lot){unestimated++;continue;}
+   const quantities=new Map();for(const f of history){if(f.stockId!==lot.id)continue;const t=day(f.date);quantities.set(t,(quantities.get(t)||0)+Number(f.stockQty));}
+   const dates=[...quantities.keys()].sort((a,b)=>a-b),first=dates[0],last=dates[dates.length-1],span=last-first;
+   // Require 3 distinct dates spanning at least two weeks; never divide a single meal by 60 days.
+   const usefulHistory=dates.length>=3&&span>=14&&cutoff-last<=Math.max(14,interval?2*interval:30);
+   // Exclude the first day's withdrawals from a rate across the first-to-last observed interval.
+   const freq=usefulHistory?span/(dates.length-1):null;
+   const consistent=usefulHistory&&(!interval||freq>=interval*0.67&&freq<=interval*1.5);
+   let rate,method;
+   if(consistent){rate=dates.slice(1).reduce((sum,t)=>sum+quantities.get(t),0)/span;method='observed';}
+   else if(interval){const units=dates.length?dates.reduce((sum,t)=>sum+quantities.get(t),0)/dates.length:1;rate=units/interval;method='scheduled';}
+   else{unestimated++;continue;}
+   if(!Number.isFinite(rate)||rate<=0){unestimated++;continue;}
+   rates.set(lot.id,(rates.get(lot.id)||0)+rate);
+   if(!sources.has(lot.id))sources.set(lot.id,new Set());sources.get(lot.id).add(method);
+   if(method==='observed')observed++;else scheduled++;
+  }
+  const days=s=>{const rate=rates.get(s.id),q=Math.max(0,number(s.quantity)||0);return rate>0?Math.floor(q/rate+1e-9):null;};
+  const estimated=stocks.map(days).filter(v=>v!==null);
+  return {rates,sources,days,autonomy:estimated.length?Math.min(...estimated):null,scheduled,observed,unestimated};
+ }
+ function applyStockAutonomyFix(){
+  const previousData=stData,previousPaint=stPaint;
+  // Retain every original statistic and ledger operation. Only forecast fields are replaced.
+  stData=function(){const old=previousData(),forecast=stockAutonomyForecast(db,today());return {...old,...forecast,rates:new Map([...forecast.rates].map(([id,perDay])=>[id,perDay*60]))};};
+  const noteFR='Une sortie de stock est enregistrée lorsqu’un lot est prélevé dans un repas, même refusé si la proie a été utilisée ou perdue. L’autonomie se base sur les intervalles de nourrissage enregistrés, avec une proie par repas faute de prélèvements connus, ou sur les prélèvements observés lorsqu’il existe au moins trois dates sur deux semaines et que le rythme reste cohérent. Seuls les lots associés à une consommation ou correspondant sans ambiguïté aux paramètres sont estimés. Le premier lot estimé qui risque de s’épuiser détermine l’autonomie globale. Les lots non attribués affichent —. Les coûts et sorties historiques restent basés sur les prélèvements réels.';
+  const noteEN='A stock withdrawal is recorded when a batch is used in a meal, even when refused if the feeder was used or lost. The forecast uses the recorded feeding intervals (one feeder per meal when no quantities are known), or observed withdrawals when at least three dates span two weeks and the pace remains consistent. Only batches linked to consumption or unambiguously matching feeding settings are estimated. The first estimated batch to run out determines overall autonomy. Unassigned batches show —. Historical costs and withdrawals still use actual records.';
+  const labels={'Selon repas planifiés':'Based on planned meals','Selon historique suffisant':'Based on sufficient history','Planification + historique':'Schedule + history','Données insuffisantes':'Insufficient data','Pas encore de lot attribué à un rythme de repas.':'No batch assigned to an established feeding schedule.',[noteFR]:noteEN};
+  Object.assign(rmI18nDict,labels);
+  stPaint=function(){const result=previousPaint.apply(this,arguments);let main=document.getElementById('main'),kpi=main?.querySelectorAll('.st-kpi')[3];if(!kpi)return result;const d=stData();
+   const label=d.scheduled&&d.observed?'Planification + historique':d.scheduled?'Selon repas planifiés':d.observed?'Selon historique suffisant':'Données insuffisantes';
+   const sub=kpi.querySelector('em');if(sub)sub.textContent=label;
+   const note=main.querySelector('.st-info p');if(note)note.textContent=noteFR;
+   const empty=main.querySelector('.st-side .st-panel:last-child .st-empty');if(empty)empty.textContent='Pas encore de lot attribué à un rythme de repas.';
+   return result;
+  };
+ }
+
  async function start(){
   if(!isSecureContext){screenError(T('Ouvrez RoyalMorph depuis HTTPS ou localhost.','Open RoyalMorph over HTTPS or localhost.'));return;}
   try {await RMWebLicence.init();}
   catch(e){screenError(T('Impossible d’accéder aux données locales. ','Cannot open local storage. ')+e.message);return;}
   const app=document.createElement('script');app.src='./app.js';app.onload=()=>{
+   try{applyStockAutonomyFix();}catch(e){console.error('Stock forecast update could not be applied',e);}
    $('rm-web-start')?.remove();refresh();register();
    if(!standalone()&&!remembered())showWelcome();
   };

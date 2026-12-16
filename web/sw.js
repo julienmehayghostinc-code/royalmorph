@@ -1,5 +1,5 @@
 /* All required local assets are precached atomically. No third-party or payment requests cached. */
-const CACHE='royalmorph-web-v23-20261216-r3';
+const CACHE='royalmorph-web-v23-20261216-r4';
 const ASSETS=['./','./index.html','./app.js','./web-licence.js','./boot.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
